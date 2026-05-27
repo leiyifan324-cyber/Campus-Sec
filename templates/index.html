@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}CampusSec Lab | 项目面板{% endblock %}
+{% block content %}
+<section class="intro">
+  <p class="eyebrow">WEB PENTEST PRACTICE PROJECT</p>
+  <h1>校园二手交易平台安全测试实验室</h1>
+  <p>一个面向实习作品集的本地靶场：发现漏洞、复现风险、修复代码、自动复测，形成完整测试闭环。</p>
+</section>
+<section class="grid">
+  <article class="case">
+    <span class="severity high">HIGH</span>
+    <h2>SQL 注入</h2>
+    <p>对比字符串拼接查询与参数化查询，验证检索边界是否可被绕过。</p>
+    <a class="button" href="{{ url_for('sqli_search') }}">进入实验</a>
+  </article>
+  <article class="case">
+    <span class="severity medium">MEDIUM</span>
+    <h2>反射型 XSS</h2>
+    <p>观察未编码输出如何执行脚本，以及模板自动转义如何阻断攻击。</p>
+    <a class="button" href="{{ url_for('xss_feedback') }}">进入实验</a>
+  </article>
+  <article class="case">
+    <span class="severity high">HIGH</span>
+    <h2>越权访问 IDOR</h2>
+    <p>登录 Alice 后访问 Bob 的订单，比较资源存在与授权校验的区别。</p>
+    <a class="button" href="{{ url_for('login') }}">登录后实验</a>
+  </article>
+</section>
+<section class="workflow">
+  <h2>测试流程</h2>
+  <ol>
+    <li>初始化数据并确定授权边界</li>
+    <li>在脆弱模式验证漏洞现象</li>
+    <li>切换安全模式确认修复策略</li>
+    <li>运行自动化测试保存复测证据</li>
+  </ol>
+  <form method="post" action="{{ url_for('reset') }}">
+    <button class="secondary" type="submit">重置演示数据</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}IDOR 实验 | CampusSec Lab{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">LAB 03 / ACCESS CONTROL</p>
+    <h1>订单详情越权访问</h1>
+  </div>
+  <div class="segmented">
+    <a class="{{ 'active bad' if mode == 'vulnerable' else '' }}" href="?mode=vulnerable">脆弱模式</a>
+    <a class="{{ 'active good' if mode == 'secure' else '' }}" href="?mode=secure">安全模式</a>
+  </div>
+</div>
+<div class="hint">
+  以 Alice 登录后，依次访问订单 <a href="{{ url_for('idor_order', order_id=1001, mode=mode) }}">1001</a> 和
+  <a href="{{ url_for('idor_order', order_id=1002, mode=mode) }}">1002</a>。Bob 的订单应只在脆弱模式泄露。
+</div>
+<section class="order">
+  <h2>订单 #{{ order.id }}</h2>
+  <dl>
+    <dt>收件人</dt><dd>{{ order.display_name }}</dd>
+    <dt>商品</dt><dd>{{ order.item }}</dd>
+    <dt>送货地址</dt><dd>{{ order.address }}</dd>
+    <dt>电话</dt><dd>{{ order.phone }}</dd>
+  </dl>
+</section>
+{% endblock %}

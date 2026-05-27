@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local lab runtime data
+data/*.db
+data/*.log
+data/*.sqlite
+
+# Document QA output
+docs/render_check/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

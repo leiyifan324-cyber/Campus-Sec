@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}XSS 实验 | CampusSec Lab{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">LAB 02 / OUTPUT ENCODING</p>
+    <h1>反馈预览反射型 XSS</h1>
+  </div>
+  <div class="segmented">
+    <a class="{{ 'active bad' if mode == 'vulnerable' else '' }}" href="?mode=vulnerable">脆弱模式</a>
+    <a class="{{ 'active good' if mode == 'secure' else '' }}" href="?mode=secure">安全模式</a>
+  </div>
+</div>
+<form class="stack" method="post">
+  <input type="hidden" name="mode" value="{{ mode }}">
+  <label for="message">反馈内容</label>
+  <textarea id="message" name="message" rows="4" placeholder="输入反馈内容">{{ message }}</textarea>
+  <button type="submit">预览反馈</button>
+</form>
+<div class="hint">
+  本地验证载荷：<code>&lt;script&gt;document.body.dataset.xss='triggered'&lt;/script&gt;</code>。安全模式会将标签作为文本显示。
+</div>
+{% if message %}
+<section class="preview">
+  <h2>反馈预览</h2>
+  <div class="feedback">{{ rendered_message }}</div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}登录 | CampusSec Lab{% endblock %}
+{% block content %}
+<section class="loginbox">
+  <p class="eyebrow">AUTHENTICATED TEST AREA</p>
+  <h1>演示账号登录</h1>
+  <form class="stack" method="post">
+    <label for="username">用户名</label>
+    <input id="username" name="username" value="alice">
+    <label for="password">密码</label>
+    <input id="password" type="password" name="password" value="alice123">
+    <button type="submit">登录</button>
+  </form>
+  <div class="credentials">
+    <strong>可用账号</strong>
+    <code>alice / alice123</code>
+    <code>bob / bob123</code>
+  </div>
+</section>
+{% endblock %}

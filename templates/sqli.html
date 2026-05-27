@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}SQL 注入实验 | CampusSec Lab{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">LAB 01 / INJECTION</p>
+    <h1>商品搜索 SQL 注入</h1>
+  </div>
+  <div class="segmented">
+    <a class="{{ 'active bad' if mode == 'vulnerable' else '' }}" href="?mode=vulnerable&q={{ keyword|urlencode }}">脆弱模式</a>
+    <a class="{{ 'active good' if mode == 'secure' else '' }}" href="?mode=secure&q={{ keyword|urlencode }}">安全模式</a>
+  </div>
+</div>
+<form class="formline" method="get">
+  <input type="hidden" name="mode" value="{{ mode }}">
+  <label for="q">关键词</label>
+  <input id="q" name="q" value="{{ keyword }}" placeholder="例如：教材">
+  <button type="submit">搜索</button>
+</form>
+<div class="hint">
+  本地验证载荷：<code>' OR 1=1 -- </code>。预期：脆弱模式返回全部商品；安全模式返回 0 条。
+</div>
+{% if statement %}
+<section class="codepanel">
+  <h2>执行逻辑</h2>
+  <code>{{ statement }}</code>
+</section>
+{% endif %}
+<section class="results">
+  <h2>查询结果 <span>{{ results|length }} 条</span></h2>
+  {% for product in results %}
+  <article class="row">
+    <strong>#{{ product.id }} {{ product.name }}</strong>
+    <span>{{ product.description }}</span>
+    <small>卖家：{{ product.seller }}</small>
+  </article>
+  {% else %}
+  <p class="empty">暂无查询结果。</p>
+  {% endfor %}
+</section>
+{% endblock %}

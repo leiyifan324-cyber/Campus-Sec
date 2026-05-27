@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} | CampusSec Lab{% endblock %}
+{% block content %}
+<section class="error">
+  <h1>{{ code }}</h1>
+  <p>{{ message }}</p>
+  <a class="button" href="{{ url_for('index') }}">返回面板</a>
+</section>
+{% endblock %}
